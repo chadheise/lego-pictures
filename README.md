@@ -43,6 +43,3 @@ java -jar target/lego-pictures-jar-with-dependencies.jar --input example/shrine.
 ### 3D Printed Build
 * Use [https://github.com/cfinke/LEGO.scad](https://github.com/cfinke/LEGO.scad) to generate bricks of size 2x1, 2x2, 2x3, and 2x4
 * 3D print bricks using [BambuLab X1C](https://us.store.bambulab.com/products/x1-carbon) printer and [BambuLab Matte PLA](https://us.store.bambulab.com/products/pla-matte-filament)
-
-## Future follow-ups
-* **`RedMeanColorMeasure` averages the wrong values.** The [redmean formula](https://en.wikipedia.org/wiki/Color_difference#sRGB) weights by the mean red of both colors, but the code adds `color1.getRed()` to itself, so only the image color counts. This is the default measure, so fixing it will change the output for existing images. When fixing it, regenerate `example/shrine.png` and `example/shrine.txt`, and update the matching `redMean` measure and test fixtures in [lego-pictures-web](https://github.com/chadheise/lego-pictures-web).

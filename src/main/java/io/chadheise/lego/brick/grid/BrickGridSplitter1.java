@@ -7,80 +7,73 @@ import io.chadheise.lego.brick.Brick;
 /* Splits a brick grid up into smaller individual bricks that have staggered seams */
 public class BrickGridSplitter1 implements Function<BrickGrid, BrickGrid> {
 
+    private static final int MAX_WIDTH = 4;
+
     // Best place to put a seam is 2 away from a seam above or below (for bricks
     // of length 4 or less)
-
-    // Do this 1 row at a time:
-    // Put a line everywhere you can
-    // Combine unnecessary splits
+    private static final int SEAM_OFFSET = 2;
 
     @Override
     public BrickGrid apply(BrickGrid brickGrid) {
         BrickGrid newGrid = new BrickGrid(brickGrid);
-
-        // For first row, make largest bricks as possible, up to 4 wide
-        for (int x = 0; x < newGrid.getWidth(); x++) {
-            int offSet = 0;
-            Brick brick = newGrid.getBrick(x, 0);
-            while (offSet + 4 < brick.getWidth()) {
-                Brick newBrick = new Brick(brick.getColor(), 4);
-                newGrid.setBrick(newBrick, x + offSet, 0);
-                offSet += 4;
-            }
-            int remainder = brick.getWidth() - offSet - 4;
-            if (remainder > 0) {
-                Brick newBrick = new Brick(brick.getColor(), remainder);
-                newGrid.setBrick(newBrick, x + brick.getWidth() - remainder, 0);
-            }
-
-            x += brick.getWidth() - 1; // -1 since the for loop will
-            // increment 1
-        }
-
-        // Place a seem 2 away from a seem in the previous row, then recombine
-        // unnecessary splits
-        for (int y = 1; y < newGrid.getHeight(); y++) {
-            for (int x = 0; x < newGrid.getWidth(); x++) {
+        for (int y = 0; y < newGrid.getHeight(); y++) {
+            int x = 0;
+            while (x < newGrid.getWidth()) {
                 Brick brick = newGrid.getBrick(x, y);
-                // once seam is on left in previous row, add 2 (if possible) and
-                // put seam on left in current row
-                if (isSeamOnLeftInPreviousRow(newGrid, x, y)) {
-                    int size = 1;
-                    if (isNextSameColor(newGrid, x, y)) {
-                        size++;
-                    }
-                    // if (isNextSameColor(newGrid, x + 1, y)) {
-                    // size++;
-                    // }
-                    Brick newBrick = new Brick(brick.getColor(), size);
-                    newGrid.setBrick(newBrick, x, y);
-                    x += size - 1; // -1 since the for loop will increment 1
+                int end = x + brick.getWidth();
+                while (x < end) {
+                    int width = chooseWidth(newGrid, x, y, end - x);
+                    newGrid.setBrick(new Brick(brick.getColor(), width), x, y);
+                    x += width;
                 }
             }
         }
         return newGrid;
     }
 
-    private boolean isSeamOnLeftInPreviousRow(BrickGrid brickGrid, int column,
-                                              int row) {
-        int previousRow = row - 1;
-        if (column <= 0) { // The left side of the image is treated as a seam
-            return true;
-        } else if (brickGrid.getBrick(column - 1, previousRow) == brickGrid
-                .getBrick(column, previousRow)) {
-            return true;
+    /**
+     * Chooses the width of the next brick in a run of a single color
+     *
+     * @param remainingWidth
+     *            the width of the run that is still to be filled
+     */
+    private int chooseWidth(BrickGrid brickGrid, int column, int row, int remainingWidth) {
+        int maxWidth = Math.min(MAX_WIDTH, remainingWidth);
+        // For the first row, make the largest bricks possible
+        if (row == 0) {
+            return maxWidth;
         }
-        return false;
+        // Prefer a seam that is 2 away from a seam in the previous row
+        for (int width = maxWidth; width > 0; width--) {
+            if (isSeamAllowed(brickGrid, column, row, width, remainingWidth)
+                    && isSeamInPreviousRow(brickGrid, column + width - SEAM_OFFSET, row)) {
+                return width;
+            }
+        }
+        // Otherwise use the largest brick that doesn't line up with a seam in the previous row
+        for (int width = maxWidth; width > 0; width--) {
+            if (isSeamAllowed(brickGrid, column, row, width, remainingWidth)) {
+                return width;
+            }
+        }
+        // If a seam cannot be avoided, use the largest brick possible
+        return maxWidth;
     }
 
-    private boolean isNextSameColor(BrickGrid brickGrid, int column, int row) {
-        if (column + 1 >= brickGrid.getWidth()) {
+    private boolean isSeamAllowed(BrickGrid brickGrid, int column, int row, int width, int remainingWidth) {
+        // There is always a seam at the end of the run, where the color changes
+        return width == remainingWidth || !isSeamInPreviousRow(brickGrid, column + width, row);
+    }
+
+    /* Returns true if there is a seam on the left of the column in the previous row */
+    private boolean isSeamInPreviousRow(BrickGrid brickGrid, int column, int row) {
+        if (column < 0) {
             return false;
-        } else if (brickGrid.getColor(column, row) == brickGrid.getColor(
-                column + 1, row)) {
+        } else if (column == 0) { // The left side of the image is treated as a seam
             return true;
         }
-        return false;
+        int previousRow = row - 1;
+        return brickGrid.getBrick(column - 1, previousRow) != brickGrid.getBrick(column, previousRow);
     }
 
 }

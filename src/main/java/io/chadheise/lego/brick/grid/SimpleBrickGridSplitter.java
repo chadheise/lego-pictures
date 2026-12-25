@@ -4,29 +4,25 @@ import java.util.function.Function;
 
 import io.chadheise.lego.brick.Brick;
 
+/* Splits a brick grid up into bricks up to 4 wide, using the widest bricks possible and ignoring
+   where the seams are in other rows */
 public class SimpleBrickGridSplitter implements Function<BrickGrid, BrickGrid> {
+
+    private static final int MAX_WIDTH = 4;
 
     @Override
     public BrickGrid apply(BrickGrid brickGrid) {
         BrickGrid newGrid = new BrickGrid(brickGrid);
         for (int y = 0; y < newGrid.getHeight(); y++) {
-            for (int x = 0; x < newGrid.getWidth(); x++) {
-                int offSet = 0;
+            int x = 0;
+            while (x < newGrid.getWidth()) {
                 Brick brick = newGrid.getBrick(x, y);
-                while (offSet + 4 < brick.getWidth()) {
-                    Brick newBrick = new Brick(brick.getColor(), 4);
-                    newGrid.setBrick(newBrick, x + offSet, y);
-                    offSet += 4;
+                int end = x + brick.getWidth();
+                while (x < end) {
+                    int width = Math.min(MAX_WIDTH, end - x);
+                    newGrid.setBrick(new Brick(brick.getColor(), width), x, y);
+                    x += width;
                 }
-                int remainder = brick.getWidth() - offSet - 4;
-                if (remainder > 0) {
-                    Brick newBrick = new Brick(brick.getColor(), remainder);
-                    newGrid.setBrick(newBrick,
-                            x + brick.getWidth() - remainder, y);
-                }
-
-                x += brick.getWidth() - 1; // -1 since the for loop will
-                                           // increment 1
             }
         }
         return newGrid;

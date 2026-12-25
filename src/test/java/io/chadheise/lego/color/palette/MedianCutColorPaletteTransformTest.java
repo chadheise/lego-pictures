@@ -32,4 +32,15 @@ public class MedianCutColorPaletteTransformTest {
         assertTrue(colors.toString(),
                 colors.containsAll(Arrays.asList(new Color(5, 5, 1), new Color(205, 205, 1))));
     }
+
+    @Test
+    public void producesTwoToThePowerOfNumSplitsColors() {
+        Color[] colors = new Color[64];
+        for (int i = 0; i < colors.length; i++) {
+            colors[i] = new Color(i * 4, i, 0);
+        }
+        assertEquals(1, cut(0, colors).size());
+        assertEquals(2, cut(1, colors).size());
+        assertEquals(8, cut(3, colors).size());
+    }
 }

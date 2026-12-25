@@ -38,7 +38,8 @@ public class MedianCutColorPaletteTransform implements Function<ColorPalette, Co
             for (List<Color> colorList : masterList) {
                 temp.addAll(getSublists(colorList));
             }
-            masterList.addAll(temp);
+            // Replace each group with its 2 halves
+            masterList = new ArrayList<>(temp);
         }
 
         // Average the colors in each sublist to create the new color palette

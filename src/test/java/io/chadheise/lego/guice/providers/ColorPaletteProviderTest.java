@@ -42,4 +42,9 @@ public class ColorPaletteProviderTest {
         assertEquals(EXPECTED, read("r, g, b\n1, 2, 3\n255, 0, 0"));
         assertEquals(EXPECTED, read("Name, HexColor\nInk, #010203\nRed, #FF0000 "));
     }
+
+    @Test
+    public void ignoresAByteOrderMark() throws IOException {
+        assertEquals(EXPECTED, read("\uFEFFr,g,b\n1,2,3\n255,0,0"));
+    }
 }

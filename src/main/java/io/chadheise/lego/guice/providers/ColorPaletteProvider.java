@@ -1,6 +1,7 @@
 package io.chadheise.lego.guice.providers;
 
 import java.awt.Color;
+import java.nio.charset.StandardCharsets;
 import java.io.*;
 import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
@@ -34,9 +35,13 @@ public class ColorPaletteProvider implements Provider<ColorPalette> {
         NamedColorPalette.Builder namedBldr = new NamedColorPalette.Builder();
 
         try (InputStream input = new FileInputStream(this.filePath)) {
-            BufferedReader br = new BufferedReader(new InputStreamReader(input));
+            BufferedReader br = new BufferedReader(new InputStreamReader(input, StandardCharsets.UTF_8));
             String line = br.readLine(); // Ignore first line of headers
 
+            // Spreadsheet apps can start the file with a byte order mark
+            if (line.startsWith("\uFEFF")) {
+                line = line.substring(1);
+            }
             Map<String, Integer> headerIndices = new HashMap<>();
             String[] headers = line.split(",");
             for (int i = 0; i < headers.length; i++) {

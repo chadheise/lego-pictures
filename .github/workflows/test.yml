@@ -20,4 +20,6 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: maven
-      - run: mvn --batch-mode verify
+      # Maven Central sometimes rate limits GitHub's runners (HTTP 429). Maven's default of 3 retries
+      # gives up after 30 seconds; the wait grows by 5 seconds each time, so 8 retries allow 3 minutes.
+      - run: mvn --batch-mode -Daether.connector.http.retryHandler.count=8 verify

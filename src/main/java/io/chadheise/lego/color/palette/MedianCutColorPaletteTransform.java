@@ -133,9 +133,9 @@ public class MedianCutColorPaletteTransform implements Function<ColorPalette, Co
     }
 
     private RGB getLargestDiff(int redDiff, int greenDiff, int blueDiff) {
-        if (redDiff > greenDiff && redDiff > blueDiff) {
+        if (redDiff >= greenDiff && redDiff >= blueDiff) {
             return RGB.RED;
-        } else if (greenDiff > redDiff && greenDiff > blueDiff) {
+        } else if (greenDiff >= blueDiff) {
             return RGB.GREEN;
         }
         return RGB.BLUE;

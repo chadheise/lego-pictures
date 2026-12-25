@@ -43,4 +43,11 @@ public class MedianCutColorPaletteTransformTest {
         assertEquals(2, cut(1, colors).size());
         assertEquals(8, cut(3, colors).size());
     }
+
+    @Test
+    public void keepsEveryColorWhenThereAreFewerThanRequested() {
+        assertEquals(new HashSet<>(Arrays.asList(Color.RED, Color.GREEN, Color.BLUE)),
+                cut(4, Color.RED, Color.GREEN, Color.BLUE));
+        assertEquals(new HashSet<>(), cut(2));
+    }
 }

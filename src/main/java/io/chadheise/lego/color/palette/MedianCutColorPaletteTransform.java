@@ -29,6 +29,9 @@ public class MedianCutColorPaletteTransform implements Function<ColorPalette, Co
 
     @Override
     public ColorPalette apply(ColorPalette colorPalette) {
+        if (colorPalette.getColors().isEmpty()) {
+            return colorPalette;
+        }
         // masterList contains all groupings of like colors
         ArrayList<List<Color>> masterList = new ArrayList<>();
         masterList.add(new ArrayList<Color>(colorPalette.getColors()));
@@ -150,6 +153,10 @@ public class MedianCutColorPaletteTransform implements Function<ColorPalette, Co
      * @return 2 sublists of the input colors split on the median
      */
     private Collection<List<Color>> splitList(ArrayList<Color> inputList) {
+        // A single color can't be split any further
+        if (inputList.size() < 2) {
+            return Collections.singletonList(inputList);
+        }
         int medianIndex = inputList.size() / 2;
         List<Color> part1 = inputList.subList(0, medianIndex);
         List<Color> part2 = inputList.subList(medianIndex, inputList.size());

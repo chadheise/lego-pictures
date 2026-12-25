@@ -72,9 +72,7 @@ public class Main {
         ImageIO.write(outputImage, imageFormat, new File(args.getOutputFile()));
 
         // Generate metadata output
-        int lastDotIndex = args.getOutputFile().lastIndexOf('.');
-        String fileNameRoot = args.getOutputFile().substring(0, lastDotIndex);
-        String outputTextFilePath = fileNameRoot + ".txt";
+        String outputTextFilePath = getMetadataPath(args.getOutputFile());
 
         MetadataWriter metadataWriter = new MetadataWriter(
                 args,
@@ -88,6 +86,11 @@ public class Main {
 //        metadataWriter.writeSystemOut();
         System.out.println("Output image: " + args.getOutputFile());
         System.out.println("Output metadata: " + outputTextFilePath);
+    }
+
+    /* Replaces the extension of the output file, if it has one, with .txt */
+    static String getMetadataPath(final String outputFile) {
+        return outputFile.replaceFirst("(?<=[^/\\\\])\\.[^./\\\\]*$", "") + ".txt";
     }
 
 }

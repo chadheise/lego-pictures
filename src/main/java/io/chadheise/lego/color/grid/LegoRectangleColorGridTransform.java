@@ -43,8 +43,9 @@ public class LegoRectangleColorGridTransform implements Function<ColorGrid, Colo
                 / (double) colorGrid.getWidth();
         double brickWidthToHeightRatio = BrickUnit.MILLIMETER_WIDTH
                 / BrickUnit.MILLIMETER_HEIGHT;
-        return (int) Math.round(heightWidthRatio * brickWidthToHeightRatio
+        int height = (int) Math.round(heightWidthRatio * brickWidthToHeightRatio
                 * (double) desiredWidth);
+        return Math.max(1, height);
 
     }
 

@@ -54,4 +54,12 @@ public class LegoRectangleColorGridTransformTest {
         assertEquals(Color.RED, output.getColor(5, 9));
         assertEquals(Color.BLUE, output.getColor(6, 9));
     }
+
+    @Test
+    public void isAtLeastOneBrickTall() {
+        ColorGrid output = new LegoRectangleColorGridTransform(10, new AverageColorMerger())
+                .apply(createGrid(100, 2, Color.RED));
+        assertEquals(1, output.getHeight());
+        assertEquals(Color.RED, output.getColor(9, 0));
+    }
 }

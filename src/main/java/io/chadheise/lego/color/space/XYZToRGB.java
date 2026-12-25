@@ -22,7 +22,12 @@ public class XYZToRGB implements Function<ColorXYZ, Color> {
         g = correctGamma(g);
         b = correctGamma(b);
 
-        return new Color((float) r, (float) g, (float) b);
+        return new Color(toChannel(r), toChannel(g), toChannel(b));
+    }
+
+    /* Rounds to the nearest RGB value. Colors that RGB can't represent are limited to its range */
+    private int toChannel(double value) {
+        return (int) Math.round(Math.max(0, Math.min(255, value)));
     }
 
     private double correctGamma(double value) {

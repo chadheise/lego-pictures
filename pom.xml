@@ -2,13 +2,13 @@
     xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>io.chadheise.lego</groupId>
+    <groupId>dev.nibblybits.lego</groupId>
     <artifactId>lego-pictures</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>jar</packaging>
 
     <name>lego-pictures</name>
-    <url>http://chadheise.io</url>
+    <url>https://nibblybits.dev</url>
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
@@ -68,7 +68,7 @@
                             </descriptorRefs>
                             <archive>
                                 <manifest>
-                                    <mainClass>io.chadheise.lego.app.Main</mainClass>
+                                    <mainClass>dev.nibblybits.lego.app.Main</mainClass>
                                 </manifest>
                             </archive>
                         </configuration>

@@ -17,7 +17,7 @@ public class RGBToXYZ implements Function<Color, ColorXYZ> {
         double y = r * 0.21264934272065283 + g * 0.7151691357059038 + b * 0.07218152157344333;
         double z = r * 0.019331758429150258 + g * 0.11919485595098397 + b * 0.9503900340503373;
 
-        return new ColorXYZ(x, y, x);
+        return new ColorXYZ(x, y, z);
     }
 
     private double correctGamma(int value) {

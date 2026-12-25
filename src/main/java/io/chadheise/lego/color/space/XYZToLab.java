@@ -6,7 +6,7 @@ import java.util.function.Function;
 public class XYZToLab implements Function<ColorXYZ, ColorLab> {
 
     private static final double EPSILON = 216.0 / 24389.0; // (6/29)^3 = 216/24389
-    private static final double KAPPA = 24389.0 / 2.0; // (29/3)^3 = 24389/27
+    private static final double KAPPA = 24389.0 / 27.0; // (29/3)^3 = 24389/27
 
     @Override
     public ColorLab apply(final ColorXYZ xyzColor) {

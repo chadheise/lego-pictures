@@ -50,7 +50,6 @@ public class CIEDE2000LabColorMeasure implements ColorMeasure{
         double deltaHPrime = 2.0 * Math.sqrt(C1Prime * C2Prime) * Math.sin(deltahPrime / 2.0);
 
         double avgLPrime = (L1 + L2) / 2.0;
-        double avgCPrimeSquare = avgCPrime * avgCPrime;
 
         double avgHPrime;
         if (C1Prime * C2Prime == 0) {
@@ -69,7 +68,7 @@ public class CIEDE2000LabColorMeasure implements ColorMeasure{
                 - 0.20 * Math.cos(4 * avgHPrime - Math.toRadians(63));
 
         double deltaTheta = Math.toRadians(30) * Math.exp(-Math.pow((avgHPrime - Math.toRadians(275)) / Math.toRadians(25), 2));
-        double Rc = 2 * Math.sqrt(Math.pow(avgCPrimeSquare, 7) / (Math.pow(avgCPrimeSquare, 7) + Math.pow(25.0, 7)));
+        double Rc = 2 * Math.sqrt(Math.pow(avgCPrime, 7) / (Math.pow(avgCPrime, 7) + Math.pow(25.0, 7)));
 
         double SL = 1 + ((0.015 * (avgLPrime - 50) * (avgLPrime - 50)) / Math.sqrt(20 + (avgLPrime - 50) * (avgLPrime - 50)));
         double SC = 1 + 0.045 * avgCPrime;

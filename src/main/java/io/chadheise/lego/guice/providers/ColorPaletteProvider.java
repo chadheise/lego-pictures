@@ -40,7 +40,7 @@ public class ColorPaletteProvider implements Provider<ColorPalette> {
             Map<String, Integer> headerIndices = new HashMap<>();
             String[] headers = line.split(",");
             for (int i = 0; i < headers.length; i++) {
-                headerIndices.put(headers[i].toLowerCase(), i);
+                headerIndices.put(headers[i].trim().toLowerCase(), i);
             }
 
             line = br.readLine(); // Get the first line of RGB values
@@ -87,7 +87,7 @@ public class ColorPaletteProvider implements Provider<ColorPalette> {
         Integer index = null;
         if (headerIndices.containsKey(key.toLowerCase())) {
             index = headerIndices.get(key.toLowerCase());
-            return line[index];
+            return line[index].trim();
         }
         return null;
     }

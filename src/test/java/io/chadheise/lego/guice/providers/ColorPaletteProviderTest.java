@@ -36,4 +36,10 @@ public class ColorPaletteProviderTest {
     public void ignoresBlankLines() throws IOException {
         assertEquals(EXPECTED, read("r,g,b\n1,2,3\n\n255,0,0\n\n"));
     }
+
+    @Test
+    public void ignoresSpacesAroundValues() throws IOException {
+        assertEquals(EXPECTED, read("r, g, b\n1, 2, 3\n255, 0, 0"));
+        assertEquals(EXPECTED, read("Name, HexColor\nInk, #010203\nRed, #FF0000 "));
+    }
 }

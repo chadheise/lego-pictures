@@ -23,7 +23,7 @@ public class DistanceColorComparator implements Comparator<Color> {
     public int compare(Color color1, Color color2) {
         double distance1 = colorMeasure.getDistance(sourceColor, color1);
         double distance2 = colorMeasure.getDistance(sourceColor, color2);
-        return (int) (distance1 - distance2);
+        return Double.compare(distance1, distance2);
     }
 
 }

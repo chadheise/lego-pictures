@@ -62,11 +62,11 @@ public class ExplodingEuclideanColorMeasure2 implements ColorMeasure {
     }
 
     private boolean isYellow(int r, int g, int b) {
-        return (r > b + threshold && Math.abs(r - g) < threshold);
+        return (r > b + threshold && Math.abs(r - g) <= threshold);
     }
 
     private boolean isAqua(int r, int g, int b) {
-        return (g > r + threshold && Math.abs(g - b) < threshold);
+        return (g > r + threshold && Math.abs(g - b) <= threshold);
     }
 
 }

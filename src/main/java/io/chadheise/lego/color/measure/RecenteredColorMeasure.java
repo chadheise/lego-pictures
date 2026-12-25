@@ -47,7 +47,7 @@ public class RecenteredColorMeasure implements ColorMeasure {
                 for (int h = 0; h < this.colorGrid.getHeight(); h++) {
                     // Find the closest true color from the grid based on the colorMeasure
                     Color colorFromGrid = this.colorGrid.getColor(w, h);
-                    double distance = colorMeasure.getDistance(colorFromPalette, colorFromGrid);
+                    double distance = colorMeasure.getDistance(colorFromGrid, colorFromPalette);
                     if (nearestNeighbors.get(colorFromPalette) == null || distance < minDistance) {
                         minDistance = distance;
                         nearestNeighbors.put(colorFromPalette, colorFromGrid);

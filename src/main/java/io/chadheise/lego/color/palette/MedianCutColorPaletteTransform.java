@@ -128,8 +128,8 @@ public class MedianCutColorPaletteTransform implements Function<ColorPalette, Co
      *         green, or blue in the provided list of colors
      */
     private int getMinMaxDiff(ArrayList<Color> colors, RGB rgb) {
-        return rgb.getValue(colors.get(0))
-                - rgb.getValue(colors.get(colors.size() - 1));
+        return rgb.getValue(colors.get(colors.size() - 1))
+                - rgb.getValue(colors.get(0));
     }
 
     private RGB getLargestDiff(int redDiff, int greenDiff, int blueDiff) {

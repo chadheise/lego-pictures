@@ -10,16 +10,17 @@ public class Max2ColorMeasure implements ColorMeasure {
         int green = color1.getGreen();
         int blue = color1.getBlue();
 
-        double diffX = 1;
-        double diffY = 1;
+        double diffX;
+        double diffY;
 
-        if (red < green && red < blue) {
+        // Ignore the weakest channel
+        if (red <= green && red <= blue) {
             diffX = green - color2.getGreen();
             diffY = blue - color2.getBlue();
-        } else if (green < red && green < blue) {
+        } else if (green <= blue) {
             diffX = red - color2.getRed();
             diffY = blue - color2.getBlue();
-        } else if (blue < red && blue < green) {
+        } else {
             diffX = red - color2.getRed();
             diffY = green - color2.getGreen();
         }

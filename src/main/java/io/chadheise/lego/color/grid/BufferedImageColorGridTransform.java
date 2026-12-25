@@ -26,11 +26,20 @@ public class BufferedImageColorGridTransform implements Function<BufferedImage, 
 
             @Override
             public Color getColor(int x, int y) {
-                int rgb = bufferedImage.getRGB(x, y);
-                return new Color(rgb);
+                return overWhite(new Color(bufferedImage.getRGB(x, y), true));
             }
 
         };
+    }
+
+    /* Shows transparent pixels as they would look on a white background */
+    private static Color overWhite(Color color) {
+        double alpha = color.getAlpha() / 255.0;
+        double white = 255 * (1 - alpha);
+        return new Color(
+                (int) Math.round(color.getRed() * alpha + white),
+                (int) Math.round(color.getGreen() * alpha + white),
+                (int) Math.round(color.getBlue() * alpha + white));
     }
 
 }

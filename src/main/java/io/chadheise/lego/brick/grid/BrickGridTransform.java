@@ -21,7 +21,7 @@ public class BrickGridTransform implements Function<ColorGrid, BrickGrid> {
 
                 int width = 1;
                 Color color = colorGrid.getColor(x, y);
-                while (x + width - 1 < colorGrid.getWidth() && colorGrid.getColor(x + width - 1, y) == color) {
+                while (x + width - 1 < colorGrid.getWidth() && colorGrid.getColor(x + width - 1, y).equals(color)) {
                     width++;
                 }
                 width--;// Width has gone one too far

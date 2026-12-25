@@ -2,7 +2,7 @@ package io.chadheise.lego.color.grid;
 
 import java.awt.Color;
 import java.util.Collection;
-import java.util.HashSet;
+import java.util.ArrayList;
 import java.util.function.Function;
 
 import io.chadheise.lego.brick.BrickUnit;
@@ -38,40 +38,42 @@ public class LegoRectangleColorGridTransform implements Function<ColorGrid, Colo
         return outputColorGrid;
     }
 
-    private int getPixelsPerGridWidth(ColorGrid colorGrid) {
-        // TODO: Validate this returns > 0
-        return colorGrid.getWidth() / desiredWidth;
-    }
-
-    private int getPixelsPerGridHeight(ColorGrid colorGrid) {
-        // TODO: Validate this returns > 0
-        return colorGrid.getHeight() / getGridHeight(colorGrid);
-    }
-
     private int getGridHeight(ColorGrid colorGrid) {
         double heightWidthRatio = (double) colorGrid.getHeight()
                 / (double) colorGrid.getWidth();
         double brickWidthToHeightRatio = BrickUnit.MILLIMETER_WIDTH
                 / BrickUnit.MILLIMETER_HEIGHT;
-        return (int) Math.round(heightWidthRatio * brickWidthToHeightRatio
+        int height = (int) Math.round(heightWidthRatio * brickWidthToHeightRatio
                 * (double) desiredWidth);
+        return Math.max(1, height);
 
     }
 
     private Collection<Color> getGridColors(ColorGrid colorGrid, int x, int y) {
-        int pixelsPerGridWidth = getPixelsPerGridWidth(colorGrid);
-        int pixelsPerGridHeight = getPixelsPerGridHeight(colorGrid);
+        int gridHeight = getGridHeight(colorGrid);
+        int right = getEndPixel(x, desiredWidth, colorGrid.getWidth());
+        int bottom = getEndPixel(y, gridHeight, colorGrid.getHeight());
 
-        Collection<Color> gridPixelColors = new HashSet<Color>();
+        Collection<Color> gridPixelColors = new ArrayList<Color>();
         // Iterate pixels in grid
-        for (int w = x * pixelsPerGridWidth; w < (x + 1) * pixelsPerGridWidth; w++) {
-            for (int h = y * pixelsPerGridHeight; h < (y + 1)
-                    * pixelsPerGridHeight; h++) {
+        for (int w = getStartPixel(x, desiredWidth, colorGrid.getWidth()); w < right; w++) {
+            for (int h = getStartPixel(y, gridHeight, colorGrid.getHeight()); h < bottom; h++) {
                 gridPixelColors.add(colorGrid.getColor(w, h));
             }
         }
 
         return gridPixelColors;
+    }
+
+    /* Spreads all the pixels over the grid as evenly as possible */
+    private static int getStartPixel(int position, int gridSize, int numPixels) {
+        return (int) ((long) position * numPixels / gridSize);
+    }
+
+    /* Always at least 1 pixel after the start, so that images smaller than the grid repeat pixels */
+    private static int getEndPixel(int position, int gridSize, int numPixels) {
+        return Math.max(getStartPixel(position, gridSize, numPixels) + 1,
+                getStartPixel(position + 1, gridSize, numPixels));
     }
 
 }

@@ -55,7 +55,7 @@ public class BrickGridSplitter2 implements Function<BrickGrid, BrickGrid> {
                     // brick of width 3
                     if (newBrickWidth == 1 && w != 0) {
                         Brick previousBrick = newGrid.getBrick(w - 1, h);
-                        if (previousBrick.getWidth() == 2 && previousBrick.getColor() == newBrick.getColor()) {
+                        if (previousBrick.getWidth() == 2 && previousBrick.getColor().equals(newBrick.getColor())) {
                             Brick threeWideBrick = new Brick(newBrick.getColor(), 3);
                             newGrid.setBrick(threeWideBrick, w - 2, h);
                         }

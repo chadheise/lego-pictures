@@ -29,6 +29,9 @@ public class MedianCutColorPaletteTransform implements Function<ColorPalette, Co
 
     @Override
     public ColorPalette apply(ColorPalette colorPalette) {
+        if (colorPalette.getColors().isEmpty()) {
+            return colorPalette;
+        }
         // masterList contains all groupings of like colors
         ArrayList<List<Color>> masterList = new ArrayList<>();
         masterList.add(new ArrayList<Color>(colorPalette.getColors()));
@@ -38,7 +41,8 @@ public class MedianCutColorPaletteTransform implements Function<ColorPalette, Co
             for (List<Color> colorList : masterList) {
                 temp.addAll(getSublists(colorList));
             }
-            masterList.addAll(temp);
+            // Replace each group with its 2 halves
+            masterList = new ArrayList<>(temp);
         }
 
         // Average the colors in each sublist to create the new color palette
@@ -128,14 +132,14 @@ public class MedianCutColorPaletteTransform implements Function<ColorPalette, Co
      *         green, or blue in the provided list of colors
      */
     private int getMinMaxDiff(ArrayList<Color> colors, RGB rgb) {
-        return rgb.getValue(colors.get(0))
-                - rgb.getValue(colors.get(colors.size() - 1));
+        return rgb.getValue(colors.get(colors.size() - 1))
+                - rgb.getValue(colors.get(0));
     }
 
     private RGB getLargestDiff(int redDiff, int greenDiff, int blueDiff) {
-        if (redDiff > greenDiff && redDiff > blueDiff) {
+        if (redDiff >= greenDiff && redDiff >= blueDiff) {
             return RGB.RED;
-        } else if (greenDiff > redDiff && greenDiff > blueDiff) {
+        } else if (greenDiff >= blueDiff) {
             return RGB.GREEN;
         }
         return RGB.BLUE;
@@ -149,6 +153,10 @@ public class MedianCutColorPaletteTransform implements Function<ColorPalette, Co
      * @return 2 sublists of the input colors split on the median
      */
     private Collection<List<Color>> splitList(ArrayList<Color> inputList) {
+        // A single color can't be split any further
+        if (inputList.size() < 2) {
+            return Collections.singletonList(inputList);
+        }
         int medianIndex = inputList.size() / 2;
         List<Color> part1 = inputList.subList(0, medianIndex);
         List<Color> part2 = inputList.subList(medianIndex, inputList.size());

@@ -11,11 +11,11 @@ public class MaxColorMeasure implements ColorMeasure {
         int blue = color1.getBlue();
 
         // If the color is mostly red, return the closest red value
-        if (red > green && red > blue) {
+        if (red >= green && red >= blue) {
             return Math.abs(color2.getRed() - red);
         }
         // If the color is mostly green, return the closest green value
-        else if (green > red && green > blue) {
+        else if (green >= blue) {
             return Math.abs(color2.getGreen() - green);
         }
         // If the color is mostly blue, return the closest blue value

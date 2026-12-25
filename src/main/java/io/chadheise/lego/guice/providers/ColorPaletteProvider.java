@@ -46,6 +46,10 @@ public class ColorPaletteProvider implements Provider<ColorPalette> {
             line = br.readLine(); // Get the first line of RGB values
 
             while (line != null) {
+                if (line.isBlank()) {
+                    line = br.readLine();
+                    continue;
+                }
                 String[] values = line.split(",");
 
                 Color color = null;

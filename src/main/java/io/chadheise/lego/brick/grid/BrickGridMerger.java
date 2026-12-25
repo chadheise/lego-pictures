@@ -29,7 +29,7 @@ public class BrickGridMerger implements Function<BrickGrid, BrickGrid> {
                 Brick brick = newGrid.getBrick(x, y);
                 if (x + brick.getWidth() < newGrid.getWidth()) {
                     Brick nextBrick = newGrid.getBrick(x + brick.getWidth(), y);
-                    if (brick.getColor() == nextBrick.getColor()
+                    if (brick.getColor().equals(nextBrick.getColor())
                             && brick.getWidth() + nextBrick.getWidth() == mergeWidth) {
                         Brick newBrick = new Brick(brick.getColor(), mergeWidth);
                         newGrid.setBrick(newBrick, x, y);

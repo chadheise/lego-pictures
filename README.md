@@ -3,6 +3,7 @@
 This application takes a jpeg image and coverts it to an image that could be constructed by stacking lego bricks.
 
 ## Build ##
+Requires JDK 21 or newer and Maven.
 ```
 mvn package
 ```

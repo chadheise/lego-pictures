@@ -8,9 +8,9 @@ public class SquaredAverageColorMerger implements ColorMerger {
 
     @Override
     public Color apply(final Collection<Color> colors) {
-        int redSum = 0;
-        int greenSum = 0;
-        int blueSum = 0;
+        long redSum = 0;
+        long greenSum = 0;
+        long blueSum = 0;
 
         for (Color color : colors) {
             redSum += (color.getRed() * color.getRed());
@@ -18,9 +18,9 @@ public class SquaredAverageColorMerger implements ColorMerger {
             blueSum += (color.getBlue() * color.getBlue());
         }
 
-        int redAverage = redSum / colors.size();
-        int greenAverage = greenSum / colors.size();
-        int blueAverage = blueSum / colors.size();
+        long redAverage = redSum / colors.size();
+        long greenAverage = greenSum / colors.size();
+        long blueAverage = blueSum / colors.size();
 
         return new Color((int) Math.sqrt(redAverage), (int) Math.sqrt(greenAverage), (int) Math.sqrt(blueAverage));
     }

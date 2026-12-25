@@ -4,9 +4,9 @@ colors: example/shrineColors.csv
 width: 75
 
 preColorTransformEnabled: false
-colorMeasure: class io.chadheise.lego.color.measure.RedMeanColorMeasure
-colorMerger: class io.chadheise.lego.color.merger.SquaredAverageColorMerger
-brickSplitter: class io.chadheise.lego.brick.grid.BrickGridSplitter2
+colorMeasure: class dev.nibblybits.lego.color.measure.RedMeanColorMeasure
+colorMerger: class dev.nibblybits.lego.color.merger.SquaredAverageColorMerger
+brickSplitter: class dev.nibblybits.lego.brick.grid.BrickGridSplitter2
 
 Brick Summary:
 Color [Brick Width] Count

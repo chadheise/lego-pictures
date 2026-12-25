@@ -8,7 +8,7 @@
     <packaging>jar</packaging>
 
     <name>lego-pictures</name>
-    <url>http://chadheise.io</url>
+    <url>https://nibblybits.dev</url>
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>

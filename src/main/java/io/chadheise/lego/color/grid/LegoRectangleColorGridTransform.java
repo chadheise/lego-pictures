@@ -2,7 +2,7 @@ package io.chadheise.lego.color.grid;
 
 import java.awt.Color;
 import java.util.Collection;
-import java.util.HashSet;
+import java.util.ArrayList;
 import java.util.function.Function;
 
 import io.chadheise.lego.brick.BrickUnit;
@@ -62,7 +62,7 @@ public class LegoRectangleColorGridTransform implements Function<ColorGrid, Colo
         int pixelsPerGridWidth = getPixelsPerGridWidth(colorGrid);
         int pixelsPerGridHeight = getPixelsPerGridHeight(colorGrid);
 
-        Collection<Color> gridPixelColors = new HashSet<Color>();
+        Collection<Color> gridPixelColors = new ArrayList<Color>();
         // Iterate pixels in grid
         for (int w = x * pixelsPerGridWidth; w < (x + 1) * pixelsPerGridWidth; w++) {
             for (int h = y * pixelsPerGridHeight; h < (y + 1)

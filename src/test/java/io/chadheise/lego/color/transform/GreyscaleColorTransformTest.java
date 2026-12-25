@@ -19,9 +19,9 @@ public class GreyscaleColorTransformTest {
     }
 
     @Test
-    public void weightsChannelsByBrightness() {
-        assertEquals(new Color(54, 54, 54), transform.apply(Color.RED));
-        assertEquals(new Color(182, 182, 182), transform.apply(Color.GREEN));
-        assertEquals(new Color(18, 18, 18), transform.apply(Color.BLUE));
+    public void keepsTheBrightnessOfColors() {
+        assertEquals(new Color(127, 127, 127), transform.apply(Color.RED));
+        assertEquals(new Color(220, 220, 220), transform.apply(Color.GREEN));
+        assertEquals(new Color(76, 76, 76), transform.apply(Color.BLUE));
     }
 }
